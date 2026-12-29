@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ربح المحل</title>
+<meta name="theme-color" content="#146c43">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f2f4f3;color:#17231d;font-size:20px}
+main{max-width:520px;margin:auto;padding:16px}
+h1{margin:4px 0 12px;font-size:28px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin-top:12px}
+input{width:100%;font-size:26px;padding:12px;border:2px solid #cbd5d0;border-radius:12px;margin-top:6px;background:#fff;color:inherit}
+button{font:inherit;border:0;border-radius:12px;cursor:pointer;padding:12px}
+.big{width:100%;margin-top:16px;background:#146c43;color:#fff;font-size:26px;font-weight:700}
+.total{text-align:center}
+.total b{display:block;font-size:40px;color:#146c43}
+.neg{color:#b42318!important}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e5e9e7;padding:8px 0}
+.row button{background:#fdecea;color:#b42318;font-size:16px}
+.small{width:100%;margin-top:8px;background:#e5e9e7;font-size:17px}
+#msg{text-align:center;font-weight:700;min-height:1.5em;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>ربح المحل</h1>
+<p id="net" style="text-align:center;margin:0 0 8px"></p>
+<form class="card" id="login" hidden>
+  <label>البريد الإلكتروني<input type="email" id="email" required></label>
+  <label>كلمة السر<input type="password" id="pass" required></label>
+  <button class="big">دخول</button>
+</form>
+<form class="card" id="form">
+  <label>التاريخ<input type="date" id="date" required></label>
+  <label>المبيعات<input id="sales" inputmode="decimal" autocomplete="off" required></label>
+  <label>ثمن شراء ما بعته<input id="cost" inputmode="decimal" autocomplete="off" required></label>
+  <label>المصاريف<input id="exp" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <button class="big">احفظ</button>
+  <p id="msg" role="status"></p>
+</form>
+<div class="card total">ربح اليوم المختار<b id="day">0</b>ربح الشهر<b id="month">0</b></div>
+<div class="card"><strong>أيام هذا الشهر</strong><div id="list"></div></div>
+<div class="card">
+  <button class="small" id="backup">حفظ نسخة احتياطية</button>
+  <button class="small" id="restore">استرجاع نسخة</button>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
